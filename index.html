@@ -1,0 +1,273 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#f5f4f0;
+    --surface:#ffffff;
+    --card:#ffffff;
+    --border:#e2e0d8;
+    --border2:#d0cdc4;
+    --accent:#4f3ef5;
+    --accent2:#0d9488;
+    --accent3:#c2590a;
+    --text:#1a1a2e;
+    --muted:#6b6b85;
+    --font:'Syne',sans-serif;
+    --mono:'DM Mono',monospace;
+  }
+  body,html{background:var(--bg);color:var(--text);font-family:var(--font)}
+  .port{max-width:760px;margin:0 auto;padding:2.5rem 1.5rem 4rem}
+
+  .hero{padding:3.5rem 0 3rem}
+  .tag{display:inline-block;font-family:var(--mono);font-size:11px;color:var(--accent2);border:1px solid var(--accent2);border-radius:4px;padding:3px 10px;margin-bottom:1.2rem;letter-spacing:1px;text-transform:uppercase}
+  .name{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-1px;color:var(--text)}
+  .name span{color:var(--accent)}
+  .tagline{font-size:1rem;color:var(--muted);margin:1rem 0 1.8rem;line-height:1.6;max-width:480px}
+  .links{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:12px;padding:8px 16px;border-radius:6px;text-decoration:none;letter-spacing:.5px;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#3d2ee0}
+  .btn-outline{border:1px solid var(--border2);color:var(--muted)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin:2.5rem 0}
+  .stat{background:var(--surface);padding:1.2rem 1rem;text-align:center}
+  .stat-num{font-size:1.6rem;font-weight:800;color:var(--text)}
+  .stat-lbl{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.8px}
+
+  .sec{margin-top:3rem}
+  .sec-head{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:1.2rem;display:flex;align-items:center;gap:10px}
+  .sec-head::after{content:'';flex:1;height:1px;background:var(--border)}
+
+  .skills-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .skill{font-family:var(--mono);font-size:12px;padding:5px 12px;background:var(--surface);border:1px solid var(--border);border-radius:20px;color:var(--text);transition:all .2s;cursor:default}
+  .skill:hover{border-color:var(--accent);color:var(--accent)}
+  .skill.ai{border-color:#0d948840;color:var(--accent2);background:#f0fdfa}
+  .skill.ai:hover{border-color:var(--accent2)}
+  .skill.backend{border-color:#c2590a40;color:var(--accent3);background:#fff7ed}
+  .skill.backend:hover{border-color:var(--accent3)}
+
+  .projects{display:grid;gap:16px}
+  .proj{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;transition:border-color .2s;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .proj:hover{border-color:var(--accent)}
+  .proj-title{font-size:1rem;font-weight:700;margin-bottom:4px;color:var(--text)}
+  .proj-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+  .proj-tech{display:flex;flex-wrap:wrap;gap:6px}
+  .tech-badge{font-family:var(--mono);font-size:10px;padding:3px 8px;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--muted)}
+  .proj-link{font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none;white-space:nowrap;padding:6px 10px;border:1px solid var(--accent);border-radius:6px;height:fit-content}
+  .proj-link:hover{background:var(--accent);color:#fff}
+  .proj-star{display:inline-block;font-size:10px;font-family:var(--mono);padding:2px 8px;background:#4f3ef512;color:var(--accent);border-radius:4px;margin-bottom:8px}
+
+  .exp{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.4rem;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+  .exp-role{font-size:1rem;font-weight:700;color:var(--text)}
+  .exp-company{color:var(--accent2);font-size:.9rem}
+  .exp-date{font-family:var(--mono);font-size:11px;color:var(--muted);text-align:right}
+  .exp-bullets{list-style:none;display:grid;gap:8px}
+  .exp-bullets li{font-size:13px;color:var(--muted);line-height:1.5;padding-left:1rem;position:relative}
+  .exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:10px;top:2px}
+
+  .chips{display:flex;flex-direction:column;gap:10px}
+  .chip{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.9rem 1.1rem;font-size:13px;display:flex;align-items:center;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .chip-text{color:var(--muted)}
+  .chip-text strong{color:var(--text)}
+
+  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .contact-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1rem;display:flex;align-items:center;gap:12px;text-decoration:none;transition:border-color .2s;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .contact-item:hover{border-color:var(--accent)}
+  .c-icon{width:36px;height:36px;border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--border)}
+  .c-label{font-size:11px;color:var(--muted);font-family:var(--mono);text-transform:uppercase;letter-spacing:.5px}
+  .c-value{font-size:13px;color:var(--text);margin-top:1px}
+
+  .edu{display:grid;gap:12px}
+  .edu-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .edu-deg{font-size:.95rem;font-weight:700;color:var(--text)}
+  .edu-inst{font-size:12px;color:var(--muted);margin-top:2px}
+  .edu-badge{font-family:var(--mono);font-size:12px;color:var(--accent2);font-weight:500}
+
+  @media(max-width:500px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .contact-grid{grid-template-columns:1fr}
+    .proj{grid-template-columns:1fr}
+  }
+</style>
+
+<div class="port">
+  <div class="hero">
+    <div class="tag">Available for opportunities · 2026</div>
+    <h1 class="name">Bharat<br><span>Vyas</span></h1>
+    <p class="tagline">AI/ML Engineer · Backend Developer · MCA 2026 @ CMR University, Bengaluru. Building intelligent systems with Python, Spring Boot & a chess player's mindset.</p>
+    <div class="links">
+      <a class="btn btn-primary" href="https://github.com/bharatvyas0712" target="_blank">GitHub ↗</a>
+      <a class="btn btn-outline" href="https://linkedin.com/in/bharatvyas0712" target="_blank">LinkedIn ↗</a>
+      <a class="btn btn-outline" href="mailto:bharatvyas0712@gmail.com">Email me</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-num">8.31</div><div class="stat-lbl">CGPA</div></div>
+    <div class="stat"><div class="stat-num">4+</div><div class="stat-lbl">Projects</div></div>
+    <div class="stat"><div class="stat-num">90%+</div><div class="stat-lbl">ML Accuracy</div></div>
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-lbl">Students Taught</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">Technical skills</div>
+    <div class="skills-grid">
+      <span class="skill ai">Python</span>
+      <span class="skill ai">Scikit-learn</span>
+      <span class="skill ai">OpenCV</span>
+      <span class="skill ai">MediaPipe</span>
+      <span class="skill ai">Pandas</span>
+      <span class="skill ai">NumPy</span>
+      <span class="skill ai">Streamlit</span>
+      <span class="skill backend">Spring Boot</span>
+      <span class="skill backend">REST APIs</span>
+      <span class="skill backend">Node.js</span>
+      <span class="skill backend">Express.js</span>
+      <span class="skill">Java</span>
+      <span class="skill">SQL</span>
+      <span class="skill">MySQL</span>
+      <span class="skill">MongoDB</span>
+      <span class="skill">React.js</span>
+      <span class="skill">JWT</span>
+      <span class="skill">Git</span>
+      <span class="skill">Jupyter</span>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">Projects</div>
+    <div class="projects">
+      <div class="proj">
+        <div>
+          <div class="proj-star">⭐ Featured</div>
+          <div class="proj-title">Face Recognition System</div>
+          <div class="proj-desc">SVM-based face recognition trained on 1,000+ labeled images achieving 90%+ accuracy. Real-time pipeline using OpenCV with modular training & inference architecture.</div>
+          <div class="proj-tech">
+            <span class="tech-badge">Python</span><span class="tech-badge">OpenCV</span><span class="tech-badge">Scikit-learn</span><span class="tech-badge">NumPy</span>
+          </div>
+        </div>
+        <a class="proj-link" href="https://github.com/bharatvyas0712/face_recognition" target="_blank">View ↗</a>
+      </div>
+      <div class="proj">
+        <div>
+          <div class="proj-title">Stock Price Prediction</div>
+          <div class="proj-desc">Regression models (Linear, Ridge, SVR) for stock trend forecasting. Feature engineering with moving averages, lag features & RSI. Stakeholder-ready Matplotlib visualizations.</div>
+          <div class="proj-tech">
+            <span class="tech-badge">Python</span><span class="tech-badge">Pandas</span><span class="tech-badge">Scikit-learn</span><span class="tech-badge">Matplotlib</span>
+          </div>
+        </div>
+        <a class="proj-link" href="https://github.com/bharatvyas0712/stockpriceprediction" target="_blank">View ↗</a>
+      </div>
+      <div class="proj">
+        <div>
+          <div class="proj-title">Gesture Detection & Voice Assistant</div>
+          <div class="proj-desc">Real-time recognition of 10+ hand gestures via live webcam using MediaPipe Hands. Integrated voice command processing for hands-free device control.</div>
+          <div class="proj-tech">
+            <span class="tech-badge">Python</span><span class="tech-badge">MediaPipe</span><span class="tech-badge">OpenCV</span><span class="tech-badge">SpeechRecognition</span>
+          </div>
+        </div>
+        <a class="proj-link" href="https://github.com/bharatvyas0712/gesture-detection-and-voice-assistant" target="_blank">View ↗</a>
+      </div>
+      <div class="proj">
+        <div>
+          <div class="proj-title">Smart Placement Portal</div>
+          <div class="proj-desc">Full-stack placement management with JWT auth, role-based access, REST APIs in Spring Boot, Excel export and Recharts analytics dashboard.</div>
+          <div class="proj-tech">
+            <span class="tech-badge">React.js</span><span class="tech-badge">Spring Boot</span><span class="tech-badge">MySQL</span><span class="tech-badge">JWT</span>
+          </div>
+        </div>
+        <a class="proj-link" href="https://github.com/bharatvyas0712/placement-portal" target="_blank">View ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">Experience</div>
+    <div class="exp">
+      <div class="exp-header">
+        <div>
+          <div class="exp-role">Techno Functional Intern</div>
+          <div class="exp-company">Thrishik ERP Services</div>
+        </div>
+        <div class="exp-date">Sep – Nov 2025<br>Bengaluru</div>
+      </div>
+      <ul class="exp-bullets">
+        <li>Automated data validation pipelines using Python, reducing manual effort by ~4 hrs/week and errors by ~30%</li>
+        <li>Built data processing modules for structured and semi-structured ERP datasets</li>
+        <li>Optimized SQL queries with indexing and JOIN strategies — ~35% improvement in execution time</li>
+        <li>Worked in Agile sprints using Git for version control and code reviews</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">Education</div>
+    <div class="edu">
+      <div class="edu-card">
+        <div>
+          <div class="edu-deg">Master of Computer Applications</div>
+          <div class="edu-inst">CMR University, Bengaluru · 2024–2026</div>
+        </div>
+        <div class="edu-badge">CGPA 8.31</div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-deg">B.Sc. Mathematics</div>
+          <div class="edu-inst">SSS PG College, Shri Ganganagar · 2020–2024</div>
+        </div>
+        <div class="edu-badge">75%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">Certifications & Achievements</div>
+    <div class="chips">
+      <div class="chip">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"/></svg>
+        <span class="chip-text"><strong>NPTEL</strong> — Joy of Computing using Python · IIT Madras</span>
+      </div>
+      <div class="chip">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"/></svg>
+        <span class="chip-text"><strong>IBM</strong> — AI Literacy: Foundations of AI</span>
+      </div>
+      <div class="chip">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2z"/></svg>
+        <span class="chip-text"><strong>Google</strong> — Machine Learning Crash Course</span>
+      </div>
+      <div class="chip">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c2590a" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span class="chip-text"><strong>Inter-College Chess Tournament Winner</strong> — 2024, 50+ participants</span>
+      </div>
+      <div class="chip">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c2590a" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="chip-text"><strong>Technical Workshop</strong> — REST APIs & System Design for 40+ students at CMR University</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-head">Contact</div>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:bharatvyas0712@gmail.com">
+        <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f3ef5" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div><div class="c-label">Email</div><div class="c-value">bharatvyas0712@gmail.com</div></div>
+      </a>
+      <a class="contact-item" href="tel:+917611027817">
+        <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4f3ef5" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.13 6.13l.88-.87a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+        <div><div class="c-label">Phone</div><div class="c-value">+91 76110 27817</div></div>
+      </a>
+      <a class="contact-item" href="https://linkedin.com/in/bharatvyas0712" target="_blank">
+        <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></div>
+        <div><div class="c-label">LinkedIn</div><div class="c-value">bharatvyas0712</div></div>
+      </a>
+      <a class="contact-item" href="https://github.com/bharatvyas0712" target="_blank">
+        <div class="c-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></div>
+        <div><div class="c-label">GitHub</div><div class="c-value">bharatvyas0712</div></div>
+      </a>
+    </div>
+  </div>
+</div>
